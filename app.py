@@ -18,6 +18,16 @@ if not API_KEY:
 
 
 app = FastAPI(title="Agentic Honeypot API")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+    allow_credentials=True,
+    expose_headers=["*"],
+)
+
 @app.middleware("http")
 async def log_requests(request, call_next):
     print("INCOMING:", request.method, request.url)
@@ -77,7 +87,7 @@ class HoneypotRequest(BaseModel):
 
     class Config:
         extra = "allow"
-        allow_population_by_field_name = True
+        populate_by_name = True
 
 
 class HoneypotResponse(BaseModel):
