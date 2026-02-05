@@ -131,3 +131,6 @@ def honeypot_slash_endpoint(
     payload: HoneypotRequest, 
     x_api_key: str = Header(...)):
     return honeypot_endpoint(payload, x_api_key)
+
+# Vercel serverless handler
+handler = app
